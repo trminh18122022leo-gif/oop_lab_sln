@@ -1,11 +1,14 @@
 package hust.soict.dsai.aims.cart;
 import hust.soict.dsai.aims.media.*;
 import java.util.*;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 public class Cart {
     public static final int MAX_NUMBERS_ORDERED=20;
-    private ArrayList<Media> itemsOrdered=new ArrayList<Media>();
-    public List<Media> getItemsOrdered() {
-        return Collections.unmodifiableList(itemsOrdered);
+    private final ObservableList<Media> itemsOrdered=FXCollections.observableArrayList();
+    private final ObservableList<Media> view=FXCollections.unmodifiableObservableList(itemsOrdered);
+    public ObservableList<Media> getItemsOrdered() {
+        return view;
     }
     public int size() {
         return itemsOrdered.size();

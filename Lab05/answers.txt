@@ -1,0 +1,9 @@
+AWT và Swing khác nhau thế nào?	AWT chủ yếu dùng component native, Swing cung cấp bộ component phong phú hơn, phần lớn là lightweight.
+Frame và JFrame khác nhau thế nào?	Frame thuộc AWT, JFrame thuộc Swing.
+Stage, Scene và Node là gì?	Stage là cửa sổ, Scene chứa cây giao diện, Node là phần tử trong cây.
+ObservableList dùng làm gì?	Cho phép thành phần giao diện theo dõi thay đổi của danh sách.
+Nếu không catch PlayerException thì sao?	Vì đây là checked exception, caller phải catch hoặc khai báo throws, nếu không sẽ lỗi biên dịch.
+throw và throws khác nhau thế nào?	throw dùng để ném exception; throws khai báo exception mà method có thể ném.
+Nếu một Track không phát được thì sao?	CompactDisc phải truyền lỗi PlayerException lên caller.
+getMessage(), toString(), printStackTrace() khác nhau thế nào?	Lần lượt trả về thông báo lỗi, mô tả exception và in dấu vết lời gọi hàm.
+Kiểm tra null và kiểu dữ liệu trong equals() thế nào?	Dùng instanceof và kiểm tra các thuộc tính một cách an toàn.
