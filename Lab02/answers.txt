@@ -1,0 +1,4 @@
+Khi nào nên dùng getter?	Khi đối tượng khác thực sự cần đọc thông tin của đối tượng.
+Khi nào nên dùng setter?	Khi nghiệp vụ cho phép thay đổi thuộc tính và có thể kiểm soát tính hợp lệ.
+Có cần tạo getter/setter cho mọi field không?	Không. Làm vậy có thể phá vỡ tính đóng gói.
+Có thể tạo constructor nhận title và constructor nhận category nếu cả hai đều là String không?	Không. Cả hai có cùng signature DigitalVideoDisc(String), gây lỗi biên dịch.
