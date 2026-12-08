@@ -1,3 +1,4 @@
+package hust.soict.dsai.lab01;
 import java.util.Scanner;
 import java.util.Locale;
 public class DaysInMonth {
