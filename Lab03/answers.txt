@@ -1,0 +1,32 @@
+Array và varargs khác nhau thế nào?	Varargs cho phép truyền nhiều đối số trực tiếp hoặc một mảng; tham số mảng yêu cầu truyền mảng.
+
+Nên chọn cách nào?	Varargs thuận tiện khi số DVD cần thêm thay đổi.
+
+Java truyền tham trị hay tham chiếu?	Luôn truyền tham trị, kể cả khi giá trị được sao chép là một tham chiếu đến đối tượng.
+
+Vì sao swap không hoán đổi hai biến bên ngoài?	Method chỉ hoán đổi các bản sao tham chiếu cục bộ.
+
+Vì sao changeTitle thay đổi title?	Tham chiếu sao chép vẫn trỏ đến cùng đối tượng, nên setter thay đổi trạng thái đối tượng thật.
+
+Làm sao swap thành công?	Đặt hai tham chiếu trong một mảng hoặc đối tượng bao rồi hoán đổi các phần tử bên trong.
+toString() trả về kiểu gì?	String.
+
+Static và instance khác nhau thế nào?	Static thuộc class, instance thuộc từng đối tượng.
+
+String, StringBuffer và StringBuilder
+Kết quả thực nghiệm:
+Thực nghiệm 1: ConcatenationInLoops (10.000 ký tự)
+- String: 16.902.600 ns (16,9026 ms)
+- StringBuffer: 659.000 ns (0,659 ms)
+- StringBuilder: 264.800 ns (0,2648 ms)
+Thực nghiệm 2: GarbageCreator và NoGarbage (50.402 ký tự)
+- GarbageCreator: 191.081.000 ns (191,081 ms)
+- NoGarbage: 2.391.400 ns (2,3914 ms)
+Nhận xét:
+String là kiểu dữ liệu bất biến (immutable). Việc nối chuỗi lặp đi lặp lại bằng toán tử + có thể tạo ra nhiều đối tượng String trung gian, làm tăng khối lượng cấp phát bộ nhớ và thời gian thực thi.
+StringBuffer và StringBuilder là các kiểu dữ liệu có thể thay đổi (mutable), cho phép sửa đổi nội dung một cách hiệu quả mà không cần tạo ra các đối tượng String trung gian.
+StringBuffer có cơ chế đồng bộ hóa (synchronized), trong khi StringBuilder thì không. Do đó, StringBuilder thường đạt hiệu suất cao hơn trong các ứng dụng đơn luồng (single-threaded).
+Trong thực nghiệm này, StringBuffer nhanh hơn String khoảng 25,65 lần, trong khi StringBuilder nhanh hơn khoảng 63,83 lần.
+NoGarbage nhanh hơn GarbageCreator khoảng 79,90 lần, giúp giảm thời gian thực thi xuống khoảng 98,75%.
+Kết luận:
+Đối với các thao tác nối chuỗi lặp lại, StringBuilder thường là lựa chọn ưu tiên trong các ứng dụng đơn luồng, trong khi StringBuffer sẽ hữu ích khi cần đến cơ chế đồng bộ hóa. Kết quả thực nghiệm có thể thay đổi tùy thuộc vào kích thước dữ liệu đầu vào, môi trường JVM và phần cứng.

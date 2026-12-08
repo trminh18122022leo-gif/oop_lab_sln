@@ -1,0 +1,8 @@
+=== CONCATENATION ===
+String 16902600 ns, length 10000
+Buffer 659000 ns, length 10000
+Builder 264800 ns, length 10000
+=== GARBAGE CREATOR ===
+Characters: 50402 time: 191081000 ns
+=== NO GARBAGE ===
+Characters: 50402 time: 2391400 ns
