@@ -1,0 +1,3 @@
+Điều gì xảy ra khi chọn Cancel?	Code mẫu hiển thị No vì toán tử ba ngôi chỉ kiểm tra YES_OPTION.
+Làm sao chỉ có Yes và No?	Dùng JOptionPane.YES_NO_OPTION.
+Làm sao đổi thành I do và I don't?	Dùng JOptionPane.showOptionDialog() với mảng chứa hai lựa chọn.
