@@ -1,4 +1,5 @@
 package hust.soict.dsai.aims.media;
+import hust.soict.dsai.aims.exception.PlayerException;
 public class DigitalVideoDisc extends Disc implements Playable {
     public DigitalVideoDisc(String title) {
         this(title,null,null,0,0);
@@ -12,10 +13,9 @@ public class DigitalVideoDisc extends Disc implements Playable {
     public DigitalVideoDisc(String title,String category,String director,int length,float cost) {
         super(title,category,director,length,cost);
     }
-    public void play() {
+    public void play() throws PlayerException {
         if(getLength()<=0) {
-            System.out.println("DVD cannot play");
-            return;
+            throw new PlayerException("DVD length is non-positive");
         }
         System.out.println("Playing DVD: "+getTitle()+" | DVD length: "+getLength());
     }

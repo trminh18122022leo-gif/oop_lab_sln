@@ -1,0 +1,34 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "NumberGrid",
+      "request": "launch",
+      "mainClass": "hust.soict.dsai.swing.NumberGrid",
+      "projectName": "GUIProject"
+    },
+    {
+      "type": "java",
+      "name": "SwingAccumulator",
+      "request": "launch",
+      "mainClass": "hust.soict.dsai.swing.SwingAccumulator",
+      "projectName": "GUIProject"
+    },
+    {
+      "type": "java",
+      "name": "AWTAccumulator",
+      "request": "launch",
+      "mainClass": "hust.soict.dsai.swing.AWTAccumulator",
+      "projectName": "GUIProject"
+    },
+    {
+      "type": "java",
+      "name": "Run Painter (JavaFX)",
+      "request": "launch",
+      "mainClass": "hust.soict.dsai.javafx.Painter",
+      "projectName": "GUIProject",
+      "vmArgs": "--module-path \"C:/javafx-sdk-21.0.13.1/lib\" --add-modules javafx.controls,javafx.fxml"
+    }
+  ]
+}

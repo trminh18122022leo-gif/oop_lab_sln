@@ -42,7 +42,16 @@ public class Aims {
         }
     }
     void play(Media m) {
-        if(m instanceof Playable)((Playable)m).play();
+        if(m instanceof Playable) {
+            try {
+                ((Playable)m).play();
+            }
+            catch(hust.soict.dsai.aims.exception.PlayerException e) {
+                System.err.println(e.getMessage());
+                System.err.println(e.toString());
+                e.printStackTrace();
+            }
+        }
         else System.out.println("Not playable");
     }
     Media chooseStore() {
