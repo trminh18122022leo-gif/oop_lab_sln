@@ -1,0 +1,17 @@
+Những class nào chứa các đối tượng khác?	Cart chứa Media, Store chứa Media, CompactDisc chứa Track.
+Ép một Object không thuộc Media sang Media xảy ra gì?	ClassCastException.
+Vì sao ArrayList Media in ra thông tin khác nhau?	Dynamic dispatch gọi toString() theo kiểu đối tượng thực tế.
+Class nào nên implements Comparable?	Media, nếu chọn một thứ tự tự nhiên chung cho các media.
+Có thể dùng Comparable cho hai quy tắc sắp xếp không?	Comparable chỉ định một thứ tự tự nhiên tại một thời điểm; nên dùng hai Comparator để cung cấp hai quy tắc độc lập.
+Nếu DVD cần sắp xếp thêm theo length?	Tạo Comparator chuyên biệt cho DVD, ưu tiên title tăng dần, length giảm dần rồi cost giảm dần.
+**Constructors và Aggregation**
+- Cart khởi tạo ArrayList<Media> itemsOrdered để lưu các media trong giỏ hàng.
+- Store khởi tạo ArrayList<Media> itemsInStore để lưu các media trong cửa hàng.
+- CompactDisc khởi tạo ArrayList<Track> tracks để lưu danh sách track.
+- Book khởi tạo ArrayList<String> authors để lưu danh sách tác giả.
+Trong source hiện tại, các collection được khởi tạo trực tiếp khi khai báo thuộc tính. Điều này bảo đảm mỗi đối tượng có danh sách riêng và tránh NullPointerException do collection chưa được khởi tạo.
+**Comparable và compareTo()*
+Nếu sử dụng Comparable<Media>, class Media nên triển khai compareTo() để xác định thứ tự sắp xếp tự nhiên chung cho các loại media.
+Đối với quy tắc title-cost, trước tiên so sánh title theo thứ tự tăng dần. Nếu hai title bằng nhau, tiếp tục so sánh cost theo thứ tự giảm dần.
+Đối với quy tắc cost-title, so sánh cost theo thứ tự giảm dần trước. Nếu hai cost bằng nhau, so sánh title theo thứ tự tăng dần.
+Comparable chỉ cung cấp một thứ tự tự nhiên tại một thời điểm. Vì vậy, source hiện tại sử dụng hai class Comparator riêng biệt để hỗ trợ cả hai cách sắp xếp mà không cần thay đổi class Media.
