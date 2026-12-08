@@ -1,4 +1,5 @@
 package hust.soict.dsai.aims.media;
+import hust.soict.dsai.aims.exception.PlayerException;
 import java.util.*;
 public class CompactDisc extends Disc implements Playable {
     private final String artist;
@@ -25,17 +26,22 @@ public class CompactDisc extends Disc implements Playable {
         for(Track t:tracks)length+=t.getLength();
         return length;
     }
-    public void play() {
+    public void play() throws PlayerException {
         if(getLength()<=0) {
-            System.out.println("CD cannot play");
-            return;
+            throw new PlayerException("CD length is non-positive");
         }
         for(Track t:tracks)if(t.getLength()<=0) {
-            System.out.println("CD contains invalid track");
-            return;
+            throw new PlayerException("CD contains invalid track: "+t.getTitle());
         }
         System.out.println("Playing CD: "+getTitle()+" | CD length: "+getLength());
-        for(Track t:tracks)t.play();
+        for(Track t:tracks) {
+            try {
+                t.play();
+            }
+            catch(PlayerException e) {
+                throw new PlayerException("CD cannot play: "+t.getTitle(),e);
+            }
+        }
     }
     @Override public String toString() {
         return "CD - "+super.toString()+" - "+artist+" - "+getDirector()+" - "+getLength()+" - "+tracks;

@@ -1,4 +1,5 @@
 package hust.soict.dsai.aims.media;
+import hust.soict.dsai.aims.exception.PlayerException;
 import java.util.Objects;
 public class Track implements Playable {
     private final String title;
@@ -13,10 +14,9 @@ public class Track implements Playable {
     public int getLength() {
         return length;
     }
-    public void play() {
+    public void play() throws PlayerException {
         if(length<=0) {
-            System.out.println("Track cannot play");
-            return;
+            throw new PlayerException("Track length is non-positive");
         }
         System.out.println("Playing track: "+title+" | Track length: "+length);
     }
